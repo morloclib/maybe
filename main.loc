@@ -2,14 +2,6 @@ module maybe (*)
 
 import root
 
--- Extract
-
--- Unwrap an optional value (safe under a null guard)
-require :: ?a -> a
-
--- True if an optional value is null
-isNull :: ?a -> Bool
-
 -- Return the value if non-null, otherwise return the default
 default :: a -> ?a -> a
 default def x
@@ -49,7 +41,7 @@ maybeToList x
 -- Head of the list or null
 listToMaybe :: [a] -> ?a
 listToMaybe xs
-  ? xs == mempty = Null
+  ? length xs == 0 = Null
   : .[0] xs
 
 -- Lifting
